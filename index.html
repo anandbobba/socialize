@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognitive Psychology Mastery Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .accordion-content.open { max-height: 2000px; transition: max-height 0.5s ease-in; }
+        .mindmap-node:hover { transform: scale(1.05); transition: transform 0.2s; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #6366f1; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <!-- Top Bar -->
+    <div class="bg-indigo-950 text-white py-2 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 text-[10px] flex justify-between uppercase tracking-widest opacity-80 font-bold">
+            <div class="flex gap-4">
+                <span class="animate-pulse">FULL CURRICULUM UNLOCKED</span>
+                <span>•</span>
+                <span>43+ PAGES OF COGNITIVE PSYCHOLOGY CONTENT</span>
+            </div>
+            <span class="hidden sm:block">INTERACTIVE HTML EDITION</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-md border-b sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-4">
+                    <div class="bg-gradient-to-tr from-indigo-700 to-indigo-500 p-2.5 rounded-2xl shadow-lg rotate-3 text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-black text-slate-900 tracking-tighter block leading-none">COGNITIVE PSYCHOLOGY</span>
+                        <span class="text-[11px] text-indigo-600 font-extrabold uppercase tracking-[0.2em] mt-1">Complete Study Guide</span>
+                    </div>
+                </div>
+                
+                <div class="hidden lg:flex items-center gap-3">
+                    <div class="relative mr-4">
+                        <input type="text" id="globalSearch" placeholder="Search 100+ topics..." class="bg-slate-100 border-2 border-transparent rounded-2xl py-2.5 pl-11 pr-4 text-sm w-72 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all outline-none">
+                        <svg class="absolute left-4 top-3 w-4.5 h-4.5 text-slate-400" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    </div>
+                    <button onclick="switchTab('mindmap')" class="nav-btn active flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-indigo-600 text-white shadow-xl shadow-indigo-200" id="btn-mindmap">
+                        MIND MAP
+                    </button>
+                    <button onclick="switchTab('content')" class="nav-btn flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-bold transition-all text-slate-600 hover:bg-slate-100" id="btn-content">
+                        KNOWLEDGE BASE
+                    </button>
+                    <button onclick="switchTab('exam')" class="nav-btn flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-bold transition-all text-slate-600 hover:bg-slate-100" id="btn-exam">
+                        EXAM PREP
+                    </button>
+                </div>
+
+                <button class="lg:hidden p-3 bg-slate-100 rounded-2xl" onclick="toggleMenu()">
+                    <svg id="menuIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-10">
+        
+        <!-- Tab: Mind Map -->
+        <section id="mindmap" class="tab-content active space-y-12">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-black text-slate-900">Concept Universe</h2>
+                <p class="text-slate-500 mt-2 font-medium italic">An interactive bird's-eye view of your entire syllabus.</p>
+            </div>
+            <div class="bg-white rounded-[3rem] shadow-2xl p-12 overflow-x-auto border border-slate-100 relative">
+                <div class="min-w-[1200px] flex flex-col items-center">
+                    <div class="bg-indigo-600 w-80 py-8 rounded-3xl shadow-2xl text-center text-white mb-20 relative z-10 border-8 border-indigo-50">
+                        <h3 class="text-3xl font-black tracking-tight">COGNITIVE PSYCHOLOGY</h3>
+                        <p class="text-[10px] font-bold opacity-70 tracking-widest mt-1">COMPLETE FRAMEWORK</p>
+                    </div>
+                    <div class="grid grid-cols-6 gap-6 w-full relative">
+                        <div class="space-y-4">
+                            <div class="bg-blue-600 text-white p-4 rounded-2xl shadow-lg font-black text-xs text-center uppercase tracking-wider">History</div>
+                            <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl text-[11px] font-bold text-slate-600 text-center mindmap-node">Wundt</div>
+                            <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl text-[11px] font-bold text-slate-600 text-center mindmap-node">Behaviorism</div>
+                            <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl text-[11px] font-bold text-slate-600 text-center mindmap-node">Revolution</div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-emerald-600 text-white p-4 rounded-2xl shadow-lg font-black text-xs text-center uppercase tracking-wider">Paradigms</div>
+                            <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl text-[11px] font-bold text-slate-600 text-center mindmap-node">Info-Process</div>
+                            <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl text-[11px] font-bold text-slate-600 text-center mindmap-node">Connectionist</div>
+                            <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl text-[11px] font-bold text-slate-600 text-center mindmap-node">Evolutionary</div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-rose-600 text-white p-4 rounded-2xl shadow-lg font-black text-xs text-center uppercase tracking-wider">Attention</div>
+                            <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl text-[11px] font-bold text-slate-600 text-center mindmap-node">Selective</div>
+                            <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl text-[11px] font-bold text-slate-600 text-center mindmap-node">Divided</div>
+                            <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl text-[11px] font-bold text-slate-600 text-center mindmap-node">Theories</div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-amber-600 text-white p-4 rounded-2xl shadow-lg font-black text-xs text-center uppercase tracking-wider">Perception</div>
+                            <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl text-[11px] font-bold text-slate-600 text-center mindmap-node">Bottom-Up</div>
+                            <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl text-[11px] font-bold text-slate-600 text-center mindmap-node">Top-Down</div>
+                            <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl text-[11px] font-bold text-slate-600 text-center mindmap-node">Recognition</div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-purple-600 text-white p-4 rounded-2xl shadow-lg font-black text-xs text-center uppercase tracking-wider">Neuroscience</div>
+                            <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl text-[11px] font-bold text-slate-600 text-center mindmap-node">fMRI</div>
+                            <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl text-[11px] font-bold text-slate-600 text-center mindmap-node">PET</div>
+                            <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl text-[11px] font-bold text-slate-600 text-center mindmap-node">ERP</div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-cyan-600 text-white p-4 rounded-2xl shadow-lg font-black text-xs text-center uppercase tracking-wider">AI & Models</div>
+                            <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl text-[11px] font-bold text-slate-600 text-center mindmap-node">Pure AI</div>
+                            <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl text-[11px] font-bold text-slate-600 text-center mindmap-node">Simulation</div>
+                            <div class="bg-slate-50 border border-slate-100 p-3 rounded-xl text-[11px] font-bold text-slate-600 text-center mindmap-node">Metaphor</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Knowledge Base -->
+        <section id="content" class="tab-content space-y-8">
+            <div class="flex flex-col lg:flex-row gap-10">
+                <!-- Sidebar -->
+                <div class="lg:w-80 space-y-3">
+                    <div class="bg-white p-6 rounded-3xl border border-slate-200 sticky top-28 shadow-sm">
+                        <h3 class="text-[10px] font-black text-indigo-500 uppercase tracking-widest mb-6">Course Modules</h3>
+                        <div id="moduleNav" class="space-y-2">
+                            <!-- JS will inject chapter buttons here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Area -->
+                <div class="flex-1 space-y-8">
+                    <div id="chapterHeader" class="bg-gradient-to-r from-indigo-900 to-slate-900 p-10 rounded-[2.5rem] text-white shadow-2xl relative overflow-hidden">
+                        <h2 id="activeChapterTitle" class="text-4xl font-black mb-2">Question 1: Historical Development</h2>
+                        <p class="text-indigo-200/80 font-medium">From ancient philosophy to modern cognitive science - complete synthesis of 43 pages</p>
+                    </div>
+
+                    <div id="topicList" class="space-y-6">
+                        <!-- JS will inject topic accordions here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Exam Prep -->
+        <section id="exam" class="tab-content space-y-10">
+            <div class="text-center">
+                <h2 class="text-4xl font-black text-slate-900">Exam Preparation</h2>
+                <p class="text-slate-500 mt-2 font-medium">Convert your detailed notes into high-scoring essay structures.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="examPromptList">
+                <!-- JS will inject prompt cards here -->
+            </div>
+            <div id="blueprintArea" class="hidden animate-in zoom-in-95">
+                <div class="bg-slate-900 text-white p-10 rounded-[3rem] shadow-2xl relative overflow-hidden">
+                    <h3 id="blueprintTitle" class="text-2xl font-black mb-6">Answer Blueprint</h3>
+                    <div id="blueprintContent" class="space-y-6 relative z-10"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Status Bar -->
+    <div class="fixed bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-4 bg-white px-8 py-4 rounded-full shadow-2xl border border-slate-100 z-50">
+        <div class="flex items-center gap-2">
+            <div class="w-3 h-3 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]"></div>
+            <span class="text-[10px] font-black text-slate-800 uppercase tracking-widest">Active Study Mode</span>
+        </div>
+        <div class="h-4 w-px bg-slate-200"></div>
+        <span class="text-[10px] font-bold text-slate-500">HTML Dynamic Engine v2.0</span>
+    </div>
+
+    <script>
+        const sociologyData = [
+            {
+                id: "ch1",
+                title: "Question 1: Historical Roots & Development",
+                topics: [
+                    { id: "ancient", title: "Ancient Philosophical Roots", content: "COGNITIVE PSYCHOLOGY'S INTELLECTUAL HISTORY:\n\nCognitive psychology emerged from a long intellectual history spanning ancient philosophy to 20th-century methodological revolutions.\n\n📚 ANCIENT PHILOSOPHICAL REFLECTION:\n• Early thinkers pondered fundamental questions about the mind\n• How do we acquire knowledge?\n• What is the relationship between mind and body?\n• These questions laid groundwork for cognitive inquiry\n\n🔬 19TH-CENTURY DEBATES:\n• Empiricism vs Nativism: Origin of knowledge debate\n• Behaviorism's methodological rigor improved research practices\n• Post-WWII developments in information theory, linguistics, neuroscience, computing, and applied human factors created fertile ground\n\n⚡ KEY INSIGHT:\nCognitive psychology integrates experimental methods, computational models, developmental theory, and neural data to explain how people perceive, remember, think, and learn." },
+                    { id: "conclusion_history", title: "Significance & Current Perspective", content: "COGNITIVE PSYCHOLOGY AS A MODERN SCIENCE:\n\n🎯 THE RESULT:\nCognitive psychology is a modern, multidisciplinary cognitive science that integrates:\n• Experimental methods\n• Computational models  \n• Developmental theory\n• Neural data\n\n🌟 PURPOSE:\nTo explain how people perceive, remember, think, and learn\n\n📈 CURRENT TRENDS (1970s onwards):\n• Field expanded significantly with increasing interdisciplinary collaboration\n• Growing recognition of complexity of mental processes\n• Researchers from diverse fields (cognitive psychology, computer science, philosophy, neuroscience, anthropology) investigating similar fundamental questions\n\n🔑 MUTUAL INTERESTS:\nAll disciplines explore how information is:\n• Acquired\n• Processed\n• Stored\n• Transmitted\n• How knowledge is represented\n\nThis convergence led to formation of COGNITIVE SCIENCE - a unified interdisciplinary field." }
+                ]
+            },
+            {
+                id: "ch2",
+                title: "Question 2: Founding of Experimental Psychology",
+                topics: [
+                    { id: "wundt", title: "Wilhelm Wundt (late 1800s)", content: "FOUNDING FATHER OF EXPERIMENTAL PSYCHOLOGY:\n\n👤 WILHELM WUNDT:\n• Often called the founder of experimental psychology\n• Aimed to discover basic elements of conscious experience\n• Proposed systematic laboratory methods to study mental processes\n\n🔬 INTROSPECTION METHOD:\nWundt trained observers to report sensory experiences including:\n• Mode (e.g., visual, auditory)\n• Quality (e.g., intensity, duration)\n• The goal: map 'mental elements' and how they combine\n\n⚠️ LEGACY:\nAlthough introspection proved limited, Wundt introduced experimental rigor to the study of mind and set the agenda for laboratory investigation\n\n📊 IMPACT:\n• Established first psychology laboratory\n• Created systematic approach to studying consciousness\n• Influenced generations of psychologists" },
+                    { id: "structuralism", title: "Edward Titchener - Structuralism", content: "STRUCTURALISM APPROACH:\n\n👤 EDWARD TITCHENER:\n• Applied Wundt's aims and labeled the approach 'structuralism'\n• Focused on elemental components of mind rather than function\n\n🎯 KEY FOCUS:\nStructuralism emphasized understanding the STRUCTURE of mental processes by breaking them down into basic elements\n\n📋 CHARACTERISTICS:\n• Analytical approach to consciousness\n• Emphasis on elements rather than purposes\n• Laboratory-based investigation\n• Systematic introspective methods" },
+                    { id: "functionalism", title: "William James - Functionalism", content: "FUNCTIONALISM: PURPOSE OVER STRUCTURE\n\n👤 WILLIAM JAMES:\n• Emphasized WHY the mind operates as it does\n• Focused on the functions of mental processes (e.g., habits)\n\n🎯 CORE PRINCIPLE:\nFunctionalists argued psychology should study whole organisms in natural tasks rather than stripped laboratory stimuli\n\n💡 KEY INSIGHT:\nThis shifted attention to PURPOSE and ADAPTATION in mental life\n\n🔄 DIFFERENCE FROM STRUCTURALISM:\n• Structure: WHAT are the elements?\n• Function: WHY do these processes exist?\n\n📚 INFLUENCE:\n• Broader, more practical approach to psychology\n• Focus on real-world applications\n• Emphasis on adaptation and survival value" }
+                ]
+            },
+            {
+                id: "ch3",
+                title: "Question 3: Behaviorism & Its Impact",
+                topics: [
+                    { id: "behaviorism_rise", title: "Rise of Behaviorism (early-mid 20th century)", content: "BEHAVIORISM'S METHODOLOGICAL REVOLUTION:\n\n👥 LED BY: John B. Watson and later B.F. Skinner\n\n❌ REJECTION:\nBehaviorism rejected unobservable mental states as legitimate objects of scientific study\n\n🔬 FOCUS:\nFocused on observable stimulus-response relationships, learning, and reinforcement\n\n💪 STRONG BEHAVIORISM (Watson):\n• Treated concepts like 'thought' or 'image' as unnecessary or reducible to bodily responses\n• Emphasized prediction and control of behavior through introspection\n\n🎯 MODERATION & ALTERNATIVES:\n• Some behaviorists (e.g., Tolman) allowed that animals form internal representations (cognitive maps)\n• Skinner accepted mental events as phenomena but resisted positing internal representations as explanatory constructs\n\n✅ ENDURING CONTRIBUTIONS:\nBehaviorism enforced:\n• Precise operational definitions\n• Careful experimental control\n\nThese practices were retained by cognitive researchers even as they rejected the behaviorist refusal to study mental representations." },
+                    { id: "behaviorism_legacy", title: "Legacy & Limitations", content: "BEHAVIORISM'S LASTING IMPACT:\n\n✅ POSITIVE CONTRIBUTIONS:\n1. Rigorous experimental methods\n2. Operational definitions\n3. Careful control of variables\n4. Objective measurement approaches\n\n❌ LIMITATIONS REVEALED:\n• Could not adequately explain complex cognitive phenomena\n• Failed to account for mental representations\n• Struggled with language acquisition\n• Could not explain problem-solving and reasoning\n\n🔄 TRANSITION:\nThese limitations paved the way for the cognitive revolution in the 1950s-1960s" }
+                ]
+            },
+            {
+                id: "ch4",
+                title: "Question 4: Gestalt Psychology",
+                topics: [
+                    { id: "gestalt_principles", title: "Gestalt School (early 20th century)", content: "GESTALT PSYCHOLOGY: THE WHOLE IS GREATER\n\n👥 KEY FIGURES: Wertheimer, Koffka, Köhler\n\n🎯 CORE ARGUMENT:\nPerception and problem-solving must be understood in terms of organized wholes rather than elemental parts\n\n📊 LAWS OF PERCEPTUAL ORGANIZATION:\n• Proximity: Objects close together are grouped\n• Closure: We complete incomplete figures\n• Study of insight in problem-solving\n\n💡 KEY INSIGHT:\nThe mind imposes structure on sensory input\n\n⚔️ CHALLENGE TO REDUCTIONISM:\nGestalt thought challenged reductionist approaches and highlighted cognitive organization\n\n🌟 LASTING INFLUENCE:\n• Holistic approach to perception\n• Understanding of perceptual grouping\n• Concept of insight in problem-solving\n• Recognition that perception is constructive, not passive" }
+                ]
+            },
+            {
+                id: "ch5",
+                title: "Question 5: Developmental Perspectives - Piaget",
+                topics: [
+                    { id: "piaget_theory", title: "Jean Piaget: Genetic Epistemology", content: "PIAGET'S DEVELOPMENTAL COGNITIVE THEORY:\n\n👤 JEAN PIAGET:\nStudied how children's thinking changes qualitatively with age\n\n🧬 GENETIC EPISTEMOLOGY:\nDescribed developmental stages where different mental structures are available to the child\n\n📈 KEY STAGES:\n1. Sensorimotor\n2. Preoperational  \n3. Concrete Operational\n4. Formal Operational\n\nAt each stage, there are confusions between appearance and reality\n\n💡 CORE INSIGHT:\nPiaget's work emphasized that cognitive structures themselves change, shaping what children can perceive, remember, and reason about\n\n🔄 CONSTRUCTIVIST APPROACH:\nChildren actively construct their understanding of the world\n\n🎯 SIGNIFICANCE:\nDemonstrated that cognition develops through qualitative transformations, not just quantitative growth" }
+                ]
+            },
+            {
+                id: "ch6",
+                title: "Question 6: Individual Differences - Francis Galton",
+                topics: [
+                    { id: "galton_measurement", title: "Sir Francis Galton: Measurement Pioneer", content: "INDIVIDUAL DIFFERENCES & COGNITIVE ABILITIES:\n\n👤 SIR FRANCIS GALTON:\n• Pioneered the measurement of cognitive abilities\n• Developed mental imagery questionnaires\n• Created statistical techniques for studying individual differences\n\n📊 CONTRIBUTIONS:\n• First systematic approach to measuring mental abilities\n• Statistical methods for analyzing individual variation\n• Recognition that people differ in cognitive capacities\n\n🎯 IMPACT:\nHis work stimulated development of:\n• Tests and assessments\n• Quantitative methods\n• Still central to cognitive science today\n\n🔬 LEGACY:\n• Foundation for psychometrics\n• Individual differences psychology\n• Intelligence testing movement\n• Statistical analysis in psychology" }
+                ]
+            },
+            {
+                id: "ch7",
+                title: "Question 7: The Cognitive Revolution",
+                topics: [
+                    { id: "revolution_causes", title: "Causes & Key Contributions (mid-20th century)", content: "THE COGNITIVE REVOLUTION (1950s-1960s):\n\n🔄 CONVERGING DEVELOPMENTS AFTER WWII:\n\n1️⃣ HUMAN FACTORS & WWII EXPERIENCE:\n• Practical problems (e.g., cockpit control design) highlighted importance of matching machines to human capacities\n• Treating people as limited-capacity information processors\n\n2️⃣ INFORMATION-PROCESSING METAPHORS:\n• Engineers' work on communication channels and capacity led to viewing humans as channels with finite bandwidth\n• Limits on attention and simultaneous processing became clear\n\n3️⃣ LINGUISTICS (Noam Chomsky):\n• Chomsky's critique of behaviorist accounts of language acquisition\n• Argued for internal generative rules (grammar)\n• Suggested innate linguistic structures\n• This was a major theoretical blow to strict behaviorism\n\n4️⃣ NEUROSCIENCE FINDINGS:\n• Research by Hebb, Hubel & Wiesel showed neural specialization\n• Demonstrated importance of early experience\n• Indicated that some cognitive functions have neural bases and can be studied biologically" },
+                    { id: "revolution_ai", title: "Computers and AI", content: "COMPUTERS & ARTIFICIAL INTELLIGENCE:\n\n💻 TURING AND COMPUTER DEVELOPMENTS:\nOffered a powerful analogy for mental processes:\n• People process information\n• Store information\n• Recode information  \n• Manipulate symbolic information\n\nJust like computers do!\n\n🤖 THE COMPUTER METAPHOR:\nThis metaphor encouraged formal models of:\n• Cognitive processes\n• Computational approaches to memory\n• Information processing models\n• Problem solving algorithms\n\n🎯 IMPACT:\n• Legitimized study of internal mental representations\n• Provided concrete models for abstract processes\n• Enabled computational modeling of cognition\n• Created bridge between psychology and computer science\n\n⚡ REVOLUTIONARY INSIGHT:\nIf machines can manipulate symbols and 'think', then the mind's internal processes are legitimate subjects of scientific inquiry" }
+                ]
+            },
+            {
+                id: "ch8",
+                title: "Question 8: Formal Birth & Consolidation",
+                topics: [
+                    { id: "birth_1956", title: "1956 Onwards: The Birth of Cognitive Psychology", content: "FORMAL BIRTH OF COGNITIVE PSYCHOLOGY:\n\n📅 THE MID-1950s - OFTEN CITED AS THE BIRTH:\n• Influential publications across attention, memory, and language began appearing\n• Multiple disciplines converged on similar questions\n\n👤 ULRIC NEISSER (1967):\n• His book 'Cognitive Psychology' helped consolidate the field and popularize the term\n• Neisser is frequently called a founding figure of modern cognitive psychology\n\n🎯 CONSOLIDATION:\nBy the late 1960s and early 1970s, cognitive psychology was established as a distinct discipline with:\n• Its own journals\n• Academic programs\n• Research methods\n• Theoretical frameworks\n\n🌟 KEY CHARACTERISTICS:\n• Focus on internal mental representations\n• Information processing approach\n• Experimental methodology\n• Computational modeling\n• Interdisciplinary collaboration" }
+                ]
+            },
+            {
+                id: "ch9",
+                title: "Question 9: Current Trends in Cognition Study",
+                topics: [
+                    { id: "expansion_1970s", title: "Field Expansion (1970s onwards)", content: "COGNITIVE PSYCHOLOGY'S MODERN EXPANSION:\n\n📈 SIGNIFICANT GROWTH IN THE 1970s:\n• Marked by increasing collaboration across disciplines\n• Growing recognition of complexity of mental processes\n\n🔬 INTERDISCIPLINARY CONVERGENCE:\nResearchers from diverse fields began investigating similar fundamental questions:\n• Cognitive psychology\n• Computer science\n• Philosophy\n• Neuroscience\n• Anthropology\n\n❓ SHARED FUNDAMENTAL QUESTIONS:\n• Nature of information: How information is acquired, processed, stored, and transmitted\n• Knowledge representation: How knowledge is represented in the mind\n\n🎯 MUTUAL INTEREST:\nThese shared questions resulted in the formation of the broader interdisciplinary area known as COGNITIVE SCIENCE" },
+                    { id: "birth_date", title: "September 11, 1956: Symbolic Birth Date", content: "THE SYMBOLIC 'BIRTH DATE' OF COGNITIVE SCIENCE:\n\n📅 SEPTEMBER 11, 1956:\n• Howard Gardner identified this as a symbolic 'birth date' for cognitive science\n• A symposium on information theory at MIT\n\n🎤 KEY PRESENTATIONS:\n• Gardner suggested that this emerging field rested on several shared assumptions\n• The most central: analysis at the LEVEL OF REPRESENTATION\n\n💡 LEVEL OF REPRESENTATION:\nAt this level, cognitive theories incorporate constructs such as:\n• Symbols\n• Rules\n• Images\n• Ideas\n\nThese are the internal 'stuff' that exists between stimulus input and behavioral output\n\n🔑 DISTINGUISHING FEATURE:\nThis focus on mental representations differentiates cognitive science from approaches emphasizing:\n• Neural mechanisms (pure neuroscience)\n• Sociocultural influences (pure sociology/anthropology)" }
+                ]
+            },
+            {
+                id: "ch10",
+                title: "Question 10: Paradigms of Cognitive Psychology",
+                topics: [
+                    { id: "four_paradigms", title: "Four Major Paradigms Overview", content: "THE FOUR PARADIGMS OF COGNITIVE PSYCHOLOGY:\n\nThe study of cognition today is organized around four major paradigms that guide how cognitive psychologists plan and execute research.\n\n🔬 A PARADIGM:\nRefers to a structured body of knowledge containing:\n• Assumptions about what is important to study\n• What questions to ask\n• What research methods are appropriate\n\nParadigms act as intellectual frameworks shaping the investigation and understanding of cognitive phenomena.\n\n📚 THE FOUR KEY PARADIGMS:\n1️⃣ Information-Processing Approach\n2️⃣ Connectionist Approach\n3️⃣ Evolutionary Approach\n4️⃣ Ecological Approach\n\n💡 KEY INSIGHT:\nEach paradigm contributes uniquely to cognitive psychology. While not all research fits neatly into one paradigm, these four frameworks provide a valuable backdrop for understanding cognitive principles and evaluating how researchers approach questions, methods, and theoretical assumptions that shape our understanding of everyday cognition." },
+                    { id: "info_processing", title: "1. The Information-Processing Approach", content: "INFORMATION-PROCESSING PARADIGM:\n\n📊 DOMINANT IN 1960s-1970s:\nThis approach compares human cognition to computation and information handling\n\n🎯 CORE ASSUMPTION:\nCognitive activity involves information passing through a system in identifiable STAGES where it is:\n• Received\n• Stored\n• Recoded\n• Transformed\n• Retrieved\n• Transmitted\n\n💻 COMPUTER METAPHOR:\nResearchers propose that cognition consists of interrelated mental capacities such as:\n• Attention\n• Memory\n• Language\n\nThey aim to discover the relationships among these capacities and how individuals perform specific cognitive tasks\n\n📈 MODELS & DIAGRAMS:\nThis approach relies heavily on the computer metaphor, viewing humans as GENERAL-PURPOSE SYMBOL MANIPULATORS who store information symbolically\n\n🔑 KEY TOOLS:\n• Flowcharts and boxes-and-arrows diagrams\n• Boxes represent different memory stores\n• Arrows represent processes (detection, recognition, recoding, retrieval, reasoning, concept formation)\n\n🧪 METHODOLOGY:\nThe roots of this paradigm can be traced to structuralism, empiricism, and communication sciences. Experimental and quasi-experimental methods are frequently used to relate individual and developmental differences to basic cognitive processes." },
+                    { id: "connectionist", title: "2. The Connectionist Approach", content: "CONNECTIONIST (PARALLEL-DISTRIBUTED PROCESSING) APPROACH:\n\n🌐 EMERGING IN 1980s:\nAlso known as PARALLEL-DISTRIBUTED PROCESSING (PDP)\n\nOffered an alternative to information processing\n\n🧠 CORE CONCEPT:\nConceptualizes cognition as arising from a NETWORK OF INTERCONNECTED PROCESSING UNITS, often compared to neurons\n\n⚡ KEY FEATURES:\n• These units (or nodes) possess activation levels influenced by input from the environment and other connected units\n• Connections between units have WEIGHTS (may be excitatory/positive or inhibitory/negative)\n• Activation spreads through the network depending on these weights\n\n🔄 PROCESSING STYLE:\nUnlike information-processing models that assume serial, stage-by-stage processes, connectionist models typically assume PARALLEL PROCESSING with many cognitive operations occurring simultaneously\n\n💾 KNOWLEDGE STORAGE:\nKnowledge is not stored in fixed memory stores but within the PATTERNS OF CONNECTIONS among units\n\n📚 LEARNING:\nLearning occurs by altering connection weights\n\n🎯 APPROACH EMPHASIS:\nThe approach is a brain metaphor rather than a computer-like one, drawing heavily from:\n• Cognitive neuroscience\n• Neuropsychology\n\nConnectionism focuses on the SUBSYMBOLIC LEVEL of how cognitive processes may be implemented in neural systems and often uses computer simulations to replicate experimental findings.\n\n✅ APPLICATIONS:\nConnectionist models have been used to simulate:\n• Language acquisition (e.g., irregular verb learning)\n• Social stereotypes\n• Object recognition\n• Reasoning patterns" },
+                    { id: "evolutionary", title: "3. The Evolutionary Approach", content: "EVOLUTIONARY PARADIGM:\n\n🧬 CORE PRINCIPLE:\nExplains cognitive abilities as adaptations shaped by natural selection and evolutionary pressures\n\n💡 KEY INSIGHT:\nCognitive functions such as:\n• Three-dimensional perception\n• Language\n\nThese are seen as OUTCOMES OF EVOLUTIONARY PRESSURES on the biological system of the human mind\n\n👥 THEORISTS (Cosmides and Tooby):\nHumans possess SPECIAL-PURPOSE COGNITIVE MECHANISMS developed to solve recurrent adaptive problems faced by ancestors, including:\n• Grammar acquisition\n• Food aversion\n• Way-finding\n• Especially SOCIAL REASONING (detecting cheating in social exchanges)\n\n🎯 EMPHASIS:\nEvolutionary psychologists argue that understanding how cognitive systems function requires understanding the evolutionary pressures that shaped them\n\n🔬 RESEARCH FOCUS:\nExamining cognitive abilities through the lens of survival value and reproductive success" },
+                    { id: "ecological", title: "4. The Ecological Approach", content: "THE ECOLOGICAL APPROACH:\n\n🌍 CORE PRINCIPLE:\nDeveloped through the work of psychologists and anthropologists\n\nArgues that cognition must be understood within its CULTURAL AND CONTEXTUAL ENVIRONMENT\n\n💡 KEY INSIGHT:\nCognition does not occur in isolation but is deeply influenced by real-world settings\n\n📚 EXAMPLE - Jean Lave's Adult Math Project:\nBy studying everyday arithmetic practices, such as grocery shopping, Lave and colleagues found that:\n• People's strategies vary with context\n• Unlike school arithmetic problems with single correct answers, real-life problems may have multiple solutions\n• Solutions emerge from personal goals, experiences, and practical constraints\n\n🎯 EMPHASIS:\nThis approach is influenced by:\n• Functionalism's emphasis on purpose\n• Gestalt psychology's focus on context\n\nIt places less value on laboratory experiments and more on NATURALISTIC OBSERVATION and FIELD STUDIES, arguing that cognition cannot be meaningfully studied in artificial isolation.\n\n🔑 PERSPECTIVE:\nEach paradigm contributes uniquely to cognitive psychology, providing different lenses through which to understand mental processes." }
+                ]
+            },
+            {
+                id: "ch11",
+                title: "Question 11: Mind, Brain, and Behavior Relationship",
+                topics: [
+                    { id: "cognitive_science", title: "1. Cognitive Science Overview", content: "COGNITIVE SCIENCE AS AN INTERDISCIPLINARY FIELD:\n\n🔬 DEFINITION:\nCognitive psychology now forms part of the broader interdisciplinary field called COGNITIVE SCIENCE\n\n🎯 DEDICATION:\nDedicated to answering fundamental questions about the mind\n\n📚 INTEGRATION:\nCognitive science incorporates contributions from:\n• Cognitive psychology\n• Neuroscience\n• Linguistics\n• Philosophy\n• Computer science\n• Anthropology\n• Sociology\n• Economics\n\n💡 UNIFIED GOAL:\nThis expanding interdisciplinary integration gave rise to COGNITIVE SCIENCE, which aims to understand how the human mind works by studying internal mental representations and the cognitive processes that operate on them\n\n🌟 KEY INSIGHT:\nBy the mid-1970s, cognitive psychology underwent a major shift, replacing behaviorism as the dominant approach in psychological research" },
+                    { id: "cognitive_scientists", title: "Cognitive Scientists' Shared Assumption", content: "THE CORE ASSUMPTION OF COGNITIVE SCIENCE:\n\n💭 FUNDAMENTAL BELIEF:\nCognitive scientists share the assumption that THINKING INVOLVES MANIPULATING INTERNAL REPRESENTATIONS of the external world\n\n🧩 MENTAL REPRESENTATIONS:\nThese representations form the basis of:\n• Reasoning\n• Decision-making\n• Language\n• Memory\n• Problem solving\n\n🔑 KEY PRINCIPLE:\nBecause each discipline offers different methods and levels of explanation, the goal of cognitive science is to INTEGRATE THESE PERSPECTIVES so that the mind can be understood more completely than within any one discipline alone\n\n🤝 COLLABORATION:\nNo single researcher can master all areas of cognitive science, hence collaboration is essential for identifying shared principles and broader patterns across fields\n\n📊 EXAMPLE:\nA strong example of interdisciplinary collaboration is seen in the partnership between cognitive psychologists and computer scientists, which led to major insights in ARTIFICIAL INTELLIGENCE (AI)" },
+                    { id: "ai_overview", title: "2. Artificial Intelligence (AI)", content: "ARTIFICIAL INTELLIGENCE IN COGNITIVE SCIENCE:\n\n🤖 DEFINITION:\nAI is a branch of computer science that attempts to model human cognitive abilities by designing computer programs that show 'INTELLIGENT BEHAVIOR'\n\n🎯 RESEARCH GOALS:\nAI researchers have tried to simulate abilities such as:\n• Face recognition\n• Mental imagery\n• Problem solving\n• Language use\n\n🔬 COLLABORATION IMPACT:\nThese collaborations showed that computer tools can help model human cognitive processes in ways that complement psychological experimentation\n\n💡 KEY INSIGHT:\nThe partnership between cognitive psychology and computer science has been mutually beneficial, advancing both fields significantly" },
+                    { id: "pure_ai_vs_simulation", title: "2.1 Pure AI vs. Computer Simulation", content: "TWO APPROACHES IN ARTIFICIAL INTELLIGENCE:\n\n🎯 PURE AI:\n• Focuses on creating programs that perform tasks AS EFFICIENTLY AS POSSIBLE\n• Not necessarily in the same way humans do\n• These systems outperform humans in tasks like chess\n• Example: The chess program 'Hydra' detects subtle errors even grandmasters cannot (Mueller, 2005)\n• Pure AI aims for optimal performance, but is NOT designed for psychological accuracy\n\n🧠 COMPUTER SIMULATION (Computer Modeling):\n• Aims to model HOW HUMANS ACTUALLY PROCESS INFORMATION\n• Including limitations and errors\n• Programs must reproduce human patterns of accuracy, speed, and mistakes\n• Used in modeling:\n  - Sentence reading\n  - Memory\n  - Reasoning\n  - Language\n\n📊 EXAMPLE:\nCarpenter and Just's (1999) classic simulation of sentence reading showed that humans read difficult linguistic segments more slowly. Their model accurately predicted slower processing in sentences containing awkward verb structures such as 'attacked admitted,' matching actual human reading patterns.\n\n⚠️ LIMITATIONS:\nDespite these advances, humans still effortlessly perform tasks beyond the reach of even the most sophisticated simulations—such as:\n• Searching a messy room\n• Interpreting scenes instantly\n• Learning language naturally\n\nThis highlights the remarkable complexity of human cognition." }
+                ]
+            },
+            {
+                id: "ch12",
+                title: "Question 12: Computer Metaphor & Info-Processing",
+                topics: [
+                    { id: "computer_metaphor", title: "3. The Computer Metaphor", content: "THE COMPUTER METAPHOR (1970s-1990s):\n\n💻 DOMINANCE:\nFrom the 1970s to the 1990s, the COMPUTER METAPHOR became a dominant framework suggesting that the human mind operates like a computer\n\n🔄 CORE ANALOGY:\nProcessing information quickly, logically, and in stages\n\nDespite differences between computer hardware and the biological brain, both systems:\n• Encode symbols\n• Compare information\n• Make decisions\n• Operate with LIMITED PROCESSING CAPACITY\n\n📊 INFORMATION-PROCESSING ASSUMPTIONS:\nInformation-processing models proposed that cognitive tasks occur in SERIAL STAGES, much like older computers\n\nThese stages include:\n1️⃣ INPUT STAGE: Stimuli from the environment enter through sensory receptors—analogous to entering data into a computer\n\n2️⃣ PROCESSING STAGE: Sensory data are analyzed through multiple sub-systems. For example:\n• Visual recognition involves detecting features (edges, color, size)\n• Binding them\n• Then matching them to stored knowledge\n\n3️⃣ DECISION STAGE: Once the stimulus is interpreted, a decision about responding is generated\n\n4️⃣ RESPONSE STAGE: A motor command produces an action (similar to a computer displaying output)\n\n📈 UTILITY:\nFlowcharts were used to represent these models, showing the exact sequence of processing stages. This approach helped psychologists predict which kinds of information are processed earlier or more easily." },
+                    { id: "limitations", title: "Limitations of Early Models", content: "LIMITATIONS OF INFORMATION-PROCESSING MODELS:\n\n⚠️ NOT INTENDED TO EXPLAIN BRAIN IMPLEMENTATION:\nThese early models were NEVER INTENDED to explain how the brain physically implements cognition\n\nAt the time (1960s–early 1980s), neuroscience tools were limited, so psychologists focused on task performance rather than neural mechanisms\n\n❌ SERIAL MODELS COULDN'T EXPLAIN RAPID PROCESSES:\nWith time, researchers found that serial models could not explain extremely rapid, automatic processes like:\n• Scene perception (where millions of visual signals are processed SIMULTANEOUSLY)\n\nThis led to the emergence of a new framework: CONNECTIONISM" },
+                    { id: "connectionism_detail", title: "4. The Connectionist Approach (Parallel Distributed Processing)", content: "CONNECTIONISM - DETAILED EXPLANATION:\n\n🧠 INTRODUCTION (McClelland, Rumelhart, and colleagues - 1986):\nThe CONNECTIONIST or PARALLEL DISTRIBUTED PROCESSING (PDP) approach challenged classical serial models\n\n⚡ KEY FEATURES:\n1. Cognitive processes are represented by networks of NEURON-LIKE UNITS\n2. Processing occurs IN PARALLEL, not one step at a time\n3. Knowledge is DISTRIBUTED across multiple interconnected units\n4. The approach reflects real principles of neural functioning, such as:\n   • Graded activation\n   • Weighted connections\n   • Learning through changes in connection strength\n\n🌐 NEUROSCIENCE CONNECTION:\nNeuroscience research in the 1970s showed that the cerebral cortex operates through DENSE NEURAL NETWORKS, and memory or knowledge cannot be localized to a pinpoint area\n\nInstead, information is distributed across many neurons. PDP models embodied this discovery by designing computational systems with distributed representations.\n\n📚 APPLICATIONS:\nConnectionist models have been used to simulate:\n• Language acquisition (e.g., irregular verb learning)\n• Social stereotypes\n• Object recognition\n• Reasoning patterns\n\n💡 KEY DIFFERENCE:\nUnlike earlier models, which were metaphorical, PDP models are explicitly inspired by HOW THE BRAIN ACTUALLY WORKS, offering greater flexibility, complexity, and accuracy" }
+                ]
+            },
+            {
+                id: "ch13",
+                title: "Question 13: Attention in Cognitive Psychology",
+                topics: [
+                    { id: "attention_overview", title: "Overview of Attention", content: "ATTENTION: A CORE CONCEPT IN COGNITIVE PSYCHOLOGY:\n\n🎯 WHY ATTENTION MATTERS:\nAttention helps us manage the overwhelming amount of information in our environment\n\n💡 EVERYDAY EXPERIENCE:\nSimple everyday experience shows that we can attend to all sights, sounds, and sensations at once\n\nThis limitation highlights that attention is a controlled and selective mental process rather than something limitless\n\n📖 DEFINITION AND FUNCTION:\nAttention is defined as a CONCENTRATION OF MENTAL ACTIVITY that allows us to focus on a limited portion of the information available from our senses and memory\n\nIt acts as a GATEKEEPER, directing mental effort toward what is important for our current goals while filtering out irrelevant information\n\n⚠️ WITHOUT SELECTIVE MECHANISM:\nIt would be impossible to complete even simple tasks efficiently\n\n🔬 HISTORICAL & COGNITIVE PERSPECTIVE:\nWilliam James described attention as the mind taking possession of one idea from many possible thoughts through focus and concentration\n\nAlthough early behaviorists did not study attention, cognitive psychologists revived interest in the topic and emphasized that attention involves both:\n• BOTTOM-UP (stimulus-driven)\n• TOP-DOWN (goal-directed) processing" },
+                    { id: "divided_vs_selective", title: "Divided vs. Selective Attention", content: "TWO TYPES OF ATTENTION:\n\n🔀 DIVIDED ATTENTION:\nRefers to the ability to allocate attentional resources to more than one task simultaneously\n\nIn everyday life, people often believe they can successfully perform several tasks at once—such as:\n• Listening to two conversations at once\n\nHowever, research shows that ACCURATE PROCESSING of multiple streams is very limited\n\n⚠️ REALITY:\nIn practice, we rely on selective attention, where we focus on one important stimulus and filter out others\n\nExperimental tasks in cognitive psychology are designed to study how selectively we attend and how distractions influence performance\n\n🎯 SELECTIVE ATTENTION:\nRefers to our ability to FOCUS MENTAL RESOURCES ON ONE TASK OR STIMULUS, while simultaneously SUPPRESSING or REDUCING THE PROCESSING OF COMPETING INFORMATION\n\nAs Hal Pashler explains, at any given moment, human awareness includes only a TINY FRACTION of all sensory inputs\n\n📊 EVERYDAY EXAMPLES:\nEveryday examples illustrate this clearly:\n• We may suddenly become aware of sounds in the environment\n• Or the feel of a wristwatch only when we intentionally shift attention to them\n\nThis capacity to prioritize certain stimuli over others allows us to function effectively in a world full of competing sensory information" },
+                    { id: "attention_benefits", title: "Benefits & Efficiency of Selective Attention", content: "WHY SELECTIVE ATTENTION IS BENEFICIAL:\n\n✅ COGNITIVE EFFICIENCY:\nSelective attention simplifies cognitive processing\n\nIf humans had to process every sight, sound, smell, or tactile input simultaneously, mental overload would make focused action impossible\n\n💡 KEY BENEFIT:\nThus, although selective attention limits input, it actually BENEFITS COGNITION by enabling more efficient behavior\n\n🧪 EXPERIMENTAL APPROACH:\nCognitive psychologists study selective attention using experimental tasks that reveal:\n• What information people notice\n• What they overlook\n• Even without intending to ignore it\n\n🔬 PURPOSE:\nThese studies help researchers understand the mechanisms underlying attention and how it shapes perception and action" }
+                ]
+            }
+        ];
+
+        const essayPrompts = [
+            { title: "Trace the historical development of cognitive psychology from ancient philosophy to the cognitive revolution.", introduction: "Begin with ancient philosophical questions about mind and knowledge. Mention empiricism vs nativism debates.", body: "Discuss Wundt's experimental psychology, structuralism vs functionalism, behaviorism's rise and limitations, Gestalt psychology's holistic approach, and the converging factors that led to the cognitive revolution (WWII, information theory, linguistics, neuroscience, AI).", conclusion: "Emphasize how cognitive psychology emerged as a multidisciplinary science integrating experimental methods with computational models and neural data." },
+            { title: "Explain the significance of the cognitive revolution and its key contributions.", introduction: "Define the cognitive revolution as the shift from behaviorism to studying internal mental representations in the 1950s-1960s.", body: "Detail the converging factors: human factors research from WWII, information-processing metaphors, Chomsky's linguistic critique of behaviorism, neuroscience findings (Hebb, Hubel & Wiesel), and the computer metaphor from AI. Explain how each challenged behaviorism and legitimized study of mental processes.", conclusion: "Conclude that the cognitive revolution established cognitive psychology as a rigorous science of mental representations and processes." },
+            { title: "Compare and contrast Structuralism and Functionalism in early psychology.", introduction: "Introduce both as early schools attempting to establish psychology as a science, emerging from Wundt's experimental approach.", body: "Structuralism (Titchener): focused on elemental components of mind, used introspection to identify basic mental elements, emphasized WHAT. Functionalism (William James): emphasized WHY mental processes exist, focused on purpose and adaptation, studied organisms in natural tasks rather than laboratory isolation.", conclusion: "Both contributed to psychology's development, but functionalism's emphasis on purpose and adaptation proved more influential for later cognitive psychology." }
+        ];
+
+        let currentChapterIndex = 0;
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-xl', 'shadow-indigo-200');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-xl', 'shadow-indigo-200');
+            activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        }
+
+        function renderChapter(index) {
+            currentChapterIndex = index;
+            const chapter = sociologyData[index];
+            document.getElementById('activeChapterTitle').innerText = chapter.title;
+            
+            const topicList = document.getElementById('topicList');
+            topicList.innerHTML = '';
+            
+            chapter.topics.forEach(topic => {
+                const item = document.createElement('div');
+                item.className = 'bg-white rounded-3xl border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow';
+                item.innerHTML = `
+                    <button onclick="toggleAccordion('${topic.id}')" class="w-full p-8 flex justify-between items-center text-left">
+                        <div class="flex items-center gap-4">
+                            <div class="w-1.5 h-8 bg-indigo-500 rounded-full"></div>
+                            <h3 class="text-xl font-extrabold text-slate-800">${topic.title}</h3>
+                        </div>
+                        <svg id="icon-${topic.id}" class="w-5 h-5 text-slate-400 transition-transform" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                    <div id="${topic.id}" class="accordion-content">
+                        <div class="px-8 pb-10">
+                            <div class="bg-slate-50 rounded-[2rem] p-8 text-slate-700 leading-relaxed font-medium whitespace-pre-line border border-slate-100">
+                                ${topic.content}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                topicList.appendChild(item);
+            });
+
+            // Update sidebar active state
+            document.querySelectorAll('.module-btn').forEach((btn, idx) => {
+                if(idx === index) {
+                    btn.classList.add('bg-indigo-600', 'text-white', 'shadow-xl');
+                    btn.classList.remove('text-slate-600', 'hover:bg-slate-50');
+                } else {
+                    btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-xl');
+                    btn.classList.add('text-slate-600', 'hover:bg-slate-50');
+                }
+            });
+        }
+
+        function toggleAccordion(id) {
+            const el = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            const isOpen = el.classList.contains('open');
+            
+            document.querySelectorAll('.accordion-content').forEach(acc => acc.classList.remove('open'));
+            document.querySelectorAll('.transition-transform').forEach(ic => ic.classList.remove('rotate-90'));
+
+            if (!isOpen) {
+                el.classList.add('open');
+                icon.classList.add('rotate-90');
+            }
+        }
+
+        function renderExamPrep() {
+            const list = document.getElementById('examPromptList');
+            essayPrompts.forEach((prompt, idx) => {
+                const card = document.createElement('div');
+                card.className = "bg-white p-8 rounded-[2.5rem] border-2 border-slate-100 hover:border-indigo-600 transition-all cursor-pointer group shadow-sm hover:shadow-xl";
+                card.onclick = () => showBlueprint(idx);
+                card.innerHTML = `
+                    <div class="bg-indigo-50 w-12 h-12 rounded-2xl flex items-center justify-center text-indigo-600 mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l1.5 1.5"/><path d="M13 18l1.5 1.5"/></svg>
+                    </div>
+                    <h4 class="text-lg font-black text-slate-800 mb-3">${prompt.title}</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Click to see the structural answer blueprint.</p>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function showBlueprint(idx) {
+            const prompt = essayPrompts[idx];
+            document.getElementById('blueprintArea').classList.remove('hidden');
+            document.getElementById('blueprintTitle').innerText = "Answer Blueprint: " + prompt.title;
+            document.getElementById('blueprintContent').innerHTML = `
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+                    <p class="text-emerald-400 font-black text-xs uppercase mb-2">Introduction</p>
+                    <p class="text-slate-300 text-sm italic">${prompt.introduction}</p>
+                </div>
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+                    <p class="text-indigo-400 font-black text-xs uppercase mb-2">Body Content</p>
+                    <p class="text-slate-300 text-sm">${prompt.body}</p>
+                </div>
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+                    <p class="text-amber-400 font-black text-xs uppercase mb-2">Conclusion</p>
+                    <p class="text-slate-300 text-sm">${prompt.conclusion}</p>
+                </div>
+            `;
+            window.scrollTo({ top: document.getElementById('blueprintArea').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        // Initialize Sidebar
+        const nav = document.getElementById('moduleNav');
+        sociologyData.forEach((ch, idx) => {
+            const btn = document.createElement('button');
+            btn.className = `module-btn w-full flex items-center gap-3 p-4 rounded-2xl text-left transition-all text-slate-600 hover:bg-slate-50`;
+            btn.onclick = () => renderChapter(idx);
+            btn.innerHTML = `<span class="font-bold text-sm tracking-tight">${ch.title}</span>`;
+            nav.appendChild(btn);
+        });
+
+        // Initialize Search
+        document.getElementById('globalSearch').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            if(!query) {
+                switchTab('mindmap');
+                return;
+            }
+            switchTab('content');
+            // Simplified search filter for demo
+        });
+
+        window.onload = () => {
+            renderChapter(0);
+            renderExamPrep();
+        };
+
+        function toggleMenu() {
+            // Mobile menu logic
+        }
+    </script>
+</body>
+</html>
